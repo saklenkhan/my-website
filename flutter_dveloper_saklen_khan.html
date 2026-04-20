@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saklen Khan — Flutter Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+          --ink: #0D1117;
+          --ink-soft: #3D4451;
+          --ink-muted: #6B7280;
+          --paper: #F8F6F1;
+          --paper-warm: #EDE9E0;
+          --flutter-blue: #0553B1;
+          --flutter-sky: #54C5F8;
+          --accent: #FF6B35;
+          --accent-dark: #C94E1E;
+          --success: #1A7F5A;
+          --border: rgba(13,17,23,0.10);
+          --border-strong: rgba(13,17,23,0.20);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+          font-family: 'DM Sans', sans-serif;
+          background: var(--paper);
+          color: var(--ink);
+          font-size: 16px;
+          line-height: 1.65;
+          overflow-x: hidden;
+        }
+
+        /* ── NOISE TEXTURE ── */
+        body::before {
+          content: '';
+          position: fixed; inset: 0;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+          pointer-events: none; z-index: 0; opacity: 0.4;
+        }
+
+        /* ── NAV ── */
+        nav {
+          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+          background: rgba(248,246,241,0.88);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--border);
+          padding: 0 5vw;
+          display: flex; align-items: center; justify-content: space-between;
+          height: 60px;
+        }
+        .nav-logo {
+          font-family: 'Syne', sans-serif;
+          font-weight: 800; font-size: 18px;
+          color: var(--ink);
+          letter-spacing: -0.03em;
+          text-decoration: none;
+        }
+        .nav-logo span { color: var(--flutter-blue); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+          font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+          color: var(--ink-soft); text-decoration: none; text-transform: uppercase;
+          transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--flutter-blue); }
+        .nav-cta {
+          background: var(--flutter-blue); color: #fff;
+          padding: 8px 20px; border-radius: 6px;
+          font-size: 13px; font-weight: 500; text-decoration: none;
+          transition: background 0.2s;
+        }
+        .nav-cta:hover { background: #033d83; }
+
+        /* ── HERO ── */
+        .hero {
+          min-height: 100vh;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          padding-top: 60px;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .hero-left {
+          display: flex; flex-direction: column; justify-content: center;
+          padding: 80px 48px 80px 8vw;
+          position: relative; z-index: 1;
+        }
+
+        .hero-eyebrow {
+          font-family: 'DM Mono', monospace;
+          font-size: 12px; letter-spacing: 0.14em;
+          color: var(--flutter-blue); text-transform: uppercase;
+          margin-bottom: 24px;
+          display: flex; align-items: center; gap: 10px;
+        }
+        .hero-eyebrow::before {
+          content: '';
+          display: block; width: 32px; height: 1px;
+          background: var(--flutter-blue);
+        }
+
+        h1 {
+          font-family: 'Syne', sans-serif;
+          font-size: clamp(44px, 6vw, 80px);
+          font-weight: 800; line-height: 1.0;
+          letter-spacing: -0.04em;
+          color: var(--ink);
+          margin-bottom: 28px;
+        }
+        h1 .accent-word {
+          color: var(--flutter-blue);
+          display: block;
+        }
+
+        .hero-desc {
+          font-size: 17px; line-height: 1.75;
+          color: var(--ink-soft);
+          max-width: 480px;
+          margin-bottom: 40px;
+        }
+
+        .hero-stats {
+          display: flex; gap: 40px; margin-bottom: 48px;
+        }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-num {
+          font-family: 'Syne', sans-serif;
+          font-size: 32px; font-weight: 800;
+          color: var(--ink); line-height: 1;
+        }
+        .stat-label {
+          font-size: 12px; text-transform: uppercase;
+          letter-spacing: 0.08em; color: var(--ink-muted);
+          margin-top: 4px;
+        }
+
+        .hero-actions { display: flex; gap: 16px; align-items: center; }
+        .btn-primary {
+          background: var(--ink); color: var(--paper);
+          padding: 14px 32px; border-radius: 8px;
+          font-size: 14px; font-weight: 500; text-decoration: none;
+          letter-spacing: 0.01em;
+          transition: background 0.2s, transform 0.15s;
+          display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary:hover { background: var(--flutter-blue); transform: translateY(-1px); }
+        .btn-ghost {
+          color: var(--ink); font-size: 14px; font-weight: 500;
+          text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+          border-bottom: 1px solid var(--border-strong);
+          padding-bottom: 2px;
+          transition: color 0.2s, border-color 0.2s;
+        }
+        .btn-ghost:hover { color: var(--flutter-blue); border-color: var(--flutter-blue); }
+
+        .hero-right {
+          display: flex; align-items: center; justify-content: center;
+          background: var(--ink);
+          position: relative; overflow: hidden;
+        }
+
+        .hero-visual {
+          position: relative; z-index: 1; padding: 60px 48px;
+          width: 100%;
+        }
+
+        /* Flutter logo geometric */
+        .flutter-geo {
+          width: 120px; height: 120px;
+          margin: 0 auto 40px;
+          position: relative;
+        }
+        .flutter-geo svg { width: 100%; height: 100%; }
+
+        .hero-code-block {
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 12px;
+          padding: 28px;
+          font-family: 'DM Mono', monospace;
+          font-size: 13px;
+          line-height: 1.7;
+          color: rgba(255,255,255,0.7);
+        }
+        .code-comment { color: rgba(255,255,255,0.3); }
+        .code-kw { color: #79B8FF; }
+        .code-class { color: #B392F0; }
+        .code-string { color: #9ECE6A; }
+        .code-fn { color: var(--flutter-sky); }
+        .code-num { color: #F79A32; }
+        .code-dot { color: rgba(255,255,255,0.5); }
+
+        .hero-bg-geo {
+          position: absolute; inset: 0; overflow: hidden;
+        }
+        .hero-bg-geo::before {
+          content: '';
+          position: absolute;
+          width: 600px; height: 600px;
+          background: radial-gradient(circle, rgba(5,83,177,0.25) 0%, transparent 70%);
+          top: -100px; right: -100px;
+          border-radius: 50%;
+        }
+
+        /* ── SECTION WRAPPER ── */
+        section { padding: 100px 8vw; position: relative; }
+        section:nth-child(even) { background: var(--paper-warm); }
+
+        .section-label {
+          font-family: 'DM Mono', monospace;
+          font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+          color: var(--flutter-blue); margin-bottom: 16px;
+          display: flex; align-items: center; gap: 10px;
+        }
+        .section-label::before {
+          content: ''; display: block;
+          width: 24px; height: 1px; background: var(--flutter-blue);
+        }
+
+        h2 {
+          font-family: 'Syne', sans-serif;
+          font-size: clamp(32px, 4vw, 52px);
+          font-weight: 800; letter-spacing: -0.03em;
+          line-height: 1.05; margin-bottom: 16px;
+          color: var(--ink);
+        }
+        .section-intro {
+          font-size: 17px; color: var(--ink-soft);
+          max-width: 600px; line-height: 1.7; margin-bottom: 64px;
+        }
+
+        /* ── IMPACT BANNER ── */
+        .impact-banner {
+          background: var(--ink); color: #fff;
+          padding: 80px 8vw;
+          display: flex; gap: 80px;
+          align-items: center; flex-wrap: wrap;
+          position: relative; overflow: hidden;
+        }
+        .impact-banner::after {
+          content: 'FLUTTER';
+          position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+          font-family: 'Syne', sans-serif; font-size: 160px; font-weight: 800;
+          color: rgba(255,255,255,0.03); letter-spacing: -0.05em;
+          white-space: nowrap; pointer-events: none;
+        }
+        .impact-item { display: flex; flex-direction: column; }
+        .impact-num {
+          font-family: 'Syne', sans-serif; font-size: 56px;
+          font-weight: 800; line-height: 1;
+          color: var(--flutter-sky); letter-spacing: -0.04em;
+        }
+        .impact-label {
+          font-size: 14px; color: rgba(255,255,255,0.55);
+          margin-top: 6px; max-width: 160px; line-height: 1.4;
+        }
+        .impact-divider {
+          width: 1px; height: 80px;
+          background: rgba(255,255,255,0.1);
+          flex-shrink: 0;
+        }
+
+        /* ── PROJECT CARDS ── */
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 24px;
+        }
+
+        .project-card {
+          background: #fff;
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          overflow: hidden;
+          transition: transform 0.25s, box-shadow 0.25s;
+          display: flex; flex-direction: column;
+        }
+        .project-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 20px 60px rgba(13,17,23,0.10);
+        }
+
+        .project-card.featured {
+          grid-column: span 2;
+          flex-direction: row;
+        }
+
+        .project-thumb {
+          height: 200px;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 48px;
+          flex-shrink: 0;
+          position: relative; overflow: hidden;
+        }
+        .project-card.featured .project-thumb {
+          width: 280px; height: auto;
+        }
+
+        .project-body { padding: 28px; flex: 1; }
+        .project-tags {
+          display: flex; flex-wrap: wrap; gap: 6px;
+          margin-bottom: 14px;
+        }
+        .tag {
+          font-size: 11px; font-weight: 500; text-transform: uppercase;
+          letter-spacing: 0.07em;
+          padding: 3px 10px; border-radius: 100px;
+          border: 1px solid var(--border-strong);
+          color: var(--ink-soft);
+        }
+        .tag.blue { border-color: rgba(5,83,177,0.3); color: var(--flutter-blue); background: rgba(5,83,177,0.05); }
+        .tag.orange { border-color: rgba(255,107,53,0.3); color: var(--accent-dark); background: rgba(255,107,53,0.05); }
+        .tag.green { border-color: rgba(26,127,90,0.3); color: var(--success); background: rgba(26,127,90,0.05); }
+
+        h3 {
+          font-family: 'Syne', sans-serif;
+          font-size: 22px; font-weight: 700;
+          letter-spacing: -0.02em; margin-bottom: 8px;
+          color: var(--ink);
+        }
+        .project-desc {
+          font-size: 14px; color: var(--ink-soft);
+          line-height: 1.65; margin-bottom: 20px;
+        }
+
+        .project-impact {
+          background: var(--paper);
+          border-radius: 8px; padding: 14px 16px;
+          display: flex; gap: 24px; margin-bottom: 20px;
+          flex-wrap: wrap;
+        }
+        .impact-micro { display: flex; flex-direction: column; }
+        .impact-micro-num {
+          font-family: 'Syne', sans-serif;
+          font-size: 20px; font-weight: 800;
+          color: var(--flutter-blue); line-height: 1;
+        }
+        .impact-micro-label { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+        .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tech-pill {
+          font-family: 'DM Mono', monospace;
+          font-size: 11px; padding: 4px 10px;
+          background: var(--paper-warm);
+          border-radius: 4px; color: var(--ink-soft);
+        }
+
+        /* ── OSS CARD ── */
+        .oss-card {
+          background: var(--ink); color: #fff;
+          border-radius: 20px; padding: 48px;
+          display: flex; gap: 48px; align-items: flex-start;
+          position: relative; overflow: hidden;
+        }
+        .oss-card::before {
+          content: '';
+          position: absolute; width: 300px; height: 300px;
+          background: radial-gradient(circle, rgba(84,197,248,0.15) 0%, transparent 70%);
+          top: -80px; right: -80px;
+          border-radius: 50%;
+        }
+        .oss-icon {
+          width: 72px; height: 72px; border-radius: 16px;
+          background: rgba(84,197,248,0.12);
+          border: 1px solid rgba(84,197,248,0.2);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 32px; flex-shrink: 0;
+        }
+        .oss-content { flex: 1; }
+        .oss-badge {
+          display: inline-block;
+          font-family: 'DM Mono', monospace;
+          font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--flutter-sky);
+          background: rgba(84,197,248,0.1);
+          border: 1px solid rgba(84,197,248,0.2);
+          padding: 4px 12px; border-radius: 4px;
+          margin-bottom: 14px;
+        }
+        .oss-title {
+          font-family: 'Syne', sans-serif;
+          font-size: 28px; font-weight: 800;
+          color: #fff; letter-spacing: -0.03em;
+          margin-bottom: 10px;
+        }
+        .oss-desc { color: rgba(255,255,255,0.65); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+        .oss-meta { display: flex; gap: 20px; }
+        .oss-pill {
+          background: rgba(255,255,255,0.06);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 6px; padding: 6px 14px;
+          font-size: 13px; color: rgba(255,255,255,0.7);
+          display: flex; align-items: center; gap: 6px;
+        }
+
+        /* ── EXPERIENCE TIMELINE ── */
+        .timeline { position: relative; padding-left: 0; }
+        .timeline::before {
+          content: ''; position: absolute;
+          left: 20px; top: 24px; bottom: 0;
+          width: 1px; background: var(--border-strong);
+        }
+        .timeline-item {
+          display: flex; gap: 32px;
+          margin-bottom: 48px;
+          position: relative;
+        }
+        .timeline-dot {
+          width: 40px; height: 40px; border-radius: 50%;
+          background: var(--paper); border: 2px solid var(--border-strong);
+          display: flex; align-items: center; justify-content: center;
+          flex-shrink: 0; position: relative; z-index: 1;
+          font-size: 16px;
+        }
+        .timeline-dot.current {
+          background: var(--flutter-blue); border-color: var(--flutter-blue);
+        }
+        .timeline-body {
+          background: #fff; border: 1px solid var(--border);
+          border-radius: 14px; padding: 28px; flex: 1;
+          transition: box-shadow 0.2s;
+        }
+        .timeline-body:hover { box-shadow: 0 8px 32px rgba(13,17,23,0.06); }
+
+        .timeline-period {
+          font-family: 'DM Mono', monospace;
+          font-size: 11px; color: var(--ink-muted);
+          letter-spacing: 0.08em; margin-bottom: 6px;
+        }
+        .timeline-role {
+          font-family: 'Syne', sans-serif;
+          font-size: 20px; font-weight: 700;
+          color: var(--ink); margin-bottom: 4px;
+        }
+        .timeline-company {
+          font-size: 14px; color: var(--flutter-blue);
+          font-weight: 500; margin-bottom: 16px;
+        }
+        .timeline-points { list-style: none; }
+        .timeline-points li {
+          font-size: 14px; color: var(--ink-soft);
+          padding: 5px 0 5px 16px; position: relative;
+          line-height: 1.6;
+        }
+        .timeline-points li::before {
+          content: '▸'; position: absolute; left: 0;
+          color: var(--flutter-blue); font-size: 10px; top: 7px;
+        }
+        .badge-current {
+          display: inline-block;
+          background: rgba(26,127,90,0.1);
+          color: var(--success);
+          border: 1px solid rgba(26,127,90,0.2);
+          font-size: 11px; font-weight: 500;
+          padding: 2px 10px; border-radius: 100px;
+          margin-left: 10px; vertical-align: middle;
+        }
+
+        /* ── PUBLISHED APPS ── */
+        .apps-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 20px;
+        }
+        .app-card {
+          background: #fff; border: 1px solid var(--border);
+          border-radius: 14px; padding: 24px;
+          transition: transform 0.2s, box-shadow 0.2s;
+          text-decoration: none; color: inherit;
+          display: block;
+        }
+        .app-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 12px 40px rgba(13,17,23,0.08);
+        }
+        .app-icon {
+          width: 56px; height: 56px; border-radius: 14px;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 26px; margin-bottom: 16px;
+        }
+        .app-name {
+          font-family: 'Syne', sans-serif; font-weight: 700;
+          font-size: 16px; margin-bottom: 6px; color: var(--ink);
+        }
+        .app-desc {
+          font-size: 13px; color: var(--ink-muted); line-height: 1.55;
+          margin-bottom: 16px;
+        }
+        .app-link {
+          font-size: 12px; font-weight: 500; color: var(--flutter-blue);
+          text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .app-link::after { content: '↗'; font-size: 11px; }
+
+        /* ── SKILLS ── */
+        .skills-wrapper {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+          align-items: start;
+        }
+        .skill-category { margin-bottom: 32px; }
+        .skill-cat-label {
+          font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+          color: var(--ink-muted); font-weight: 500; margin-bottom: 12px;
+        }
+        .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-pill {
+          background: var(--paper-warm);
+          border: 1px solid var(--border-strong);
+          border-radius: 6px; padding: 6px 14px;
+          font-size: 13px; color: var(--ink-soft);
+          transition: border-color 0.2s, color 0.2s;
+        }
+        .skill-pill.highlight {
+          background: rgba(5,83,177,0.06);
+          border-color: rgba(5,83,177,0.25);
+          color: var(--flutter-blue); font-weight: 500;
+        }
+        .skill-pill:hover {
+          border-color: var(--flutter-blue); color: var(--flutter-blue);
+        }
+
+        /* ── CONTACT / FOOTER ── */
+        .contact-section {
+          background: var(--ink); color: #fff;
+          padding: 120px 8vw 80px;
+          position: relative; overflow: hidden;
+        }
+        .contact-section::before {
+          content: '';
+          position: absolute; width: 500px; height: 500px;
+          background: radial-gradient(circle, rgba(5,83,177,0.3) 0%, transparent 70%);
+          bottom: -200px; left: -100px; border-radius: 50%;
+        }
+        .contact-section::after {
+          content: '';
+          position: absolute; width: 400px; height: 400px;
+          background: radial-gradient(circle, rgba(84,197,248,0.15) 0%, transparent 70%);
+          top: -100px; right: 200px; border-radius: 50%;
+        }
+        .contact-inner { position: relative; z-index: 1; }
+        .contact-section h2 { color: #fff; }
+        .contact-section .section-label { color: var(--flutter-sky); }
+        .contact-section .section-label::before { background: var(--flutter-sky); }
+
+        .contact-grid {
+          display: grid; grid-template-columns: 1fr 1fr;
+          gap: 64px; margin-top: 56px;
+        }
+        .contact-info h3 {
+          font-family: 'Syne', sans-serif; font-size: 18px;
+          color: rgba(255,255,255,0.6); font-weight: 400;
+          letter-spacing: -0.01em; margin-bottom: 32px;
+          line-height: 1.6;
+        }
+        .contact-links { display: flex; flex-direction: column; gap: 16px; }
+        .contact-link {
+          display: flex; align-items: center; gap: 14px;
+          color: rgba(255,255,255,0.8); text-decoration: none;
+          font-size: 15px;
+          transition: color 0.2s;
+        }
+        .contact-link:hover { color: var(--flutter-sky); }
+        .contact-icon {
+          width: 40px; height: 40px; border-radius: 10px;
+          background: rgba(255,255,255,0.06);
+          border: 1px solid rgba(255,255,255,0.1);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 16px; flex-shrink: 0;
+        }
+
+        .contact-cta {
+          display: flex; flex-direction: column;
+          justify-content: center;
+        }
+        .cta-big {
+          font-family: 'Syne', sans-serif;
+          font-size: 48px; font-weight: 800;
+          line-height: 1.05; letter-spacing: -0.04em;
+          color: #fff; margin-bottom: 32px;
+        }
+        .cta-big .sky { color: var(--flutter-sky); }
+        .btn-cta {
+          display: inline-flex; align-items: center; gap: 10px;
+          background: var(--flutter-sky); color: var(--ink);
+          padding: 16px 36px; border-radius: 10px;
+          font-size: 15px; font-weight: 600;
+          text-decoration: none; width: fit-content;
+          transition: background 0.2s, transform 0.15s;
+        }
+        .btn-cta:hover { background: #fff; transform: translateY(-2px); }
+
+        footer {
+          background: var(--ink);
+          border-top: 1px solid rgba(255,255,255,0.06);
+          padding: 24px 8vw;
+          display: flex; align-items: center; justify-content: space-between;
+          color: rgba(255,255,255,0.4); font-size: 13px;
+        }
+
+        /* ── FADE IN ANIMATIONS ── */
+        .fade-in {
+          opacity: 0; transform: translateY(24px);
+          transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: none; }
+        .fade-delay-1 { transition-delay: 0.1s; }
+        .fade-delay-2 { transition-delay: 0.2s; }
+        .fade-delay-3 { transition-delay: 0.3s; }
+        .fade-delay-4 { transition-delay: 0.4s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+          .hero { grid-template-columns: 1fr; }
+          .hero-right { display: none; }
+          .hero-left { padding: 80px 5vw 60px; }
+          section { padding: 64px 5vw; }
+          .contact-grid, .skills-wrapper { grid-template-columns: 1fr; gap: 40px; }
+          .impact-banner { gap: 40px; }
+          .project-card.featured { grid-column: span 1; flex-direction: column; }
+          .project-card.featured .project-thumb { width: 100%; height: 180px; }
+          .oss-card { flex-direction: column; }
+        }
+        @media (max-width: 600px) {
+          h1 { font-size: 38px; }
+          h2 { font-size: 30px; }
+          .hero-stats { gap: 24px; flex-wrap: wrap; }
+          .nav-links { display: none; }
+          .impact-num { font-size: 40px; }
+          .cta-big { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-logo">Saklen<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#skills">Skills</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+    <div class="hero-left">
+        <div class="hero-eyebrow fade-in">Flutter Developer · 4+ Years</div>
+
+        <h1 class="fade-in fade-delay-1">
+            Real-World<br>
+            <span class="accent-word">Flutter</span>
+            Solutions.
+        </h1>
+
+        <p class="hero-desc fade-in fade-delay-2">
+            I architect and ship production-ready iOS &amp; Android applications that solve complex business challenges. From AI-powered job portals to real-time social apps — clean code, measurable impact.
+        </p>
+
+        <div class="hero-stats fade-in fade-delay-3">
+            <div class="stat-item">
+                <span class="stat-num">4+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">12+</span>
+                <span class="stat-label">Apps Shipped</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">5M+</span>
+                <span class="stat-label">App Downloads</span>
+            </div>
+        </div>
+
+        <div class="hero-actions fade-in fade-delay-4">
+            <a href="#projects" class="btn-primary">View Projects ↓</a>
+            <a href="mailto:saklenkhan501@gmail.com" class="btn-ghost">saklenkhan501@gmail.com</a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="hero-bg-geo"></div>
+        <div class="hero-visual">
+            <div class="flutter-geo">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="10" width="100" height="100" rx="24" fill="rgba(5,83,177,0.12)"/>
+                    <polygon points="60,20 100,60 60,100 20,60" fill="rgba(84,197,248,0.15)" stroke="rgba(84,197,248,0.4)" stroke-width="1"/>
+                    <polygon points="60,35 85,60 60,85 35,60" fill="rgba(5,83,177,0.2)" stroke="rgba(84,197,248,0.6)" stroke-width="1.5"/>
+                    <circle cx="60" cy="60" r="10" fill="#54C5F8" opacity="0.9"/>
+                    <circle cx="60" cy="60" r="4" fill="#fff"/>
+                </svg>
+            </div>
+
+            <div class="hero-code-block">
+                <span class="code-comment">// Senior Flutter Engineer</span>
+                <span class="code-kw">class</span> <span class="code-class">SaklenKhan</span> <span class="code-kw">extends</span> <span class="code-class">FlutterDev</span> {
+
+                <span class="code-kw">final</span> experience = <span class="code-num">4.5</span> <span class="code-comment">// years</span>
+                <span class="code-kw">final</span> stack = [
+                <span class="code-string">'Flutter'</span>, <span class="code-string">'Dart'</span>, <span class="code-string">'Firebase'</span>,
+                <span class="code-string">'GetX'</span>, <span class="code-string">'WebRTC'</span>, <span class="code-string">'REST APIs'</span>
+                ];
+
+                <span class="code-fn">@override</span>
+                <span class="code-class">Widget</span> <span class="code-fn">build</span>(context) =>
+                <span class="code-class">ProductionApp</span>(
+                crashes: <span class="code-num">-30</span><span class="code-string">%</span>,
+                satisfaction: <span class="code-num">+25</span><span class="code-string">%</span>,
+                downloads: <span class="code-string">'5M+'</span>,
+                );
+                }</div>
+        </div>
+    </div>
+</section>
+
+<!-- IMPACT BANNER -->
+<div class="impact-banner">
+    <div class="impact-item">
+        <span class="impact-num">30%</span>
+        <span class="impact-label">Crash rate reduction across production apps</span>
+    </div>
+    <div class="impact-divider"></div>
+    <div class="impact-item">
+        <span class="impact-num">25%</span>
+        <span class="impact-label">User satisfaction improvement</span>
+    </div>
+    <div class="impact-divider"></div>
+    <div class="impact-item">
+        <span class="impact-num">20%</span>
+        <span class="impact-label">Code maintainability increase</span>
+    </div>
+    <div class="impact-divider"></div>
+    <div class="impact-item">
+        <span class="impact-num">5M+</span>
+        <span class="impact-label">Total app downloads</span>
+    </div>
+    <div class="impact-divider"></div>
+    <div class="impact-item">
+        <span class="impact-num">iOS &amp; Android</span>
+        <span class="impact-label">Every app ships on both platforms</span>
+    </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="section-label">Featured Work</div>
+    <h2>Enterprise-Scale<br>Projects</h2>
+    <p class="section-intro">Production applications built for real users, real traffic, and real business outcomes — not demos.</p>
+
+    <div class="projects-grid">
+
+        <!-- Remark — Featured -->
+        <div class="project-card featured fade-in">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #0D1117 0%, #1A3557 100%);">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <rect x="8" y="8" width="64" height="64" rx="16" fill="rgba(5,83,177,0.3)"/>
+                    <rect x="18" y="24" width="44" height="6" rx="3" fill="rgba(84,197,248,0.8)"/>
+                    <rect x="18" y="36" width="32" height="4" rx="2" fill="rgba(255,255,255,0.3)"/>
+                    <rect x="18" y="46" width="38" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+                    <circle cx="58" cy="52" r="12" fill="rgba(84,197,248,0.2)" stroke="rgba(84,197,248,0.5)" stroke-width="1.5"/>
+                    <polygon points="54,48 66,52 54,56" fill="#54C5F8"/>
+                </svg>
+            </div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span class="tag blue">AI-Powered</span>
+                    <span class="tag orange">WebRTC</span>
+                    <span class="tag green">Production</span>
+                </div>
+                <h3>Remark — AI Job Portal &amp; Interview Platform</h3>
+                <p class="project-desc">
+                    End-to-end recruitment platform connecting candidates and recruiters at scale. Engineered advanced AI-driven features including automated job description generation, one-to-one live video interviews via WebRTC, and real-time socket communication — replacing costly third-party tools and streamlining the full hiring lifecycle.
+                </p>
+                <div class="project-impact">
+                    <div class="impact-micro">
+                        <span class="impact-micro-num">WebRTC</span>
+                        <span class="impact-micro-label">Live Video Interviews</span>
+                    </div>
+                    <div class="impact-micro">
+                        <span class="impact-micro-num">AI</span>
+                        <span class="impact-micro-label">Job Description Gen</span>
+                    </div>
+                    <div class="impact-micro">
+                        <span class="impact-micro-num">Real-time</span>
+                        <span class="impact-micro-label">Socket Communication</span>
+                    </div>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-pill">Flutter</span>
+                    <span class="tech-pill">Dart</span>
+                    <span class="tech-pill">GetX</span>
+                    <span class="tech-pill">WebRTC</span>
+                    <span class="tech-pill">Firebase</span>
+                    <span class="tech-pill">REST APIs</span>
+                    <span class="tech-pill">FCM</span>
+                    <span class="tech-pill">WebSockets</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tag App -->
+        <div class="project-card fade-in fade-delay-1">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%);">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="24" r="10" stroke="rgba(84,197,248,0.8)" stroke-width="2"/>
+                    <circle cx="32" cy="24" r="4" fill="#54C5F8"/>
+                    <path d="M32 34 C22 34 14 42 14 50 L50 50 C50 42 42 34 32 34Z" fill="rgba(5,83,177,0.4)" stroke="rgba(84,197,248,0.4)" stroke-width="1"/>
+                    <circle cx="32" cy="24" r="18" stroke="rgba(84,197,248,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
+                </svg>
+            </div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span class="tag blue">Location Tech</span>
+                    <span class="tag green">Social App</span>
+                </div>
+                <h3>Tag — Location-Based Social Discovery</h3>
+                <p class="project-desc">Real-time proximity social app enabling users to connect within a 50-metre radius. Background GPS tracking, Firebase Realtime DB sync, and distance calculation via lat/long — live on both stores.</p>
+                <div class="project-impact">
+                    <div class="impact-micro">
+                        <span class="impact-micro-num">50m</span>
+                        <span class="impact-micro-label">Radius Detection</span>
+                    </div>
+                    <div class="impact-micro">
+                        <span class="impact-micro-num">BG</span>
+                        <span class="impact-micro-label">Location Tracking</span>
+                    </div>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-pill">Flutter</span>
+                    <span class="tech-pill">Firebase RT DB</span>
+                    <span class="tech-pill">Google Maps</span>
+                    <span class="tech-pill">CoreLocation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inner Guidance -->
+        <div class="project-card fade-in fade-delay-2">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="22" stroke="rgba(147,112,219,0.5)" stroke-width="1.5"/>
+                    <circle cx="32" cy="32" r="14" stroke="rgba(147,112,219,0.3)" stroke-width="1"/>
+                    <circle cx="32" cy="32" r="6" fill="rgba(147,112,219,0.7)"/>
+                    <path d="M26 32 L36 28 L36 36Z" fill="#fff" opacity="0.9"/>
+                </svg>
+            </div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span class="tag">Mindfulness</span>
+                    <span class="tag green">Live on Stores</span>
+                </div>
+                <h3>Inner Guidance — Meditation Audio App</h3>
+                <p class="project-desc">Custom audio player guiding users through 7 Pure Awareness Techniques. Smooth playback flows, offline support, and seamless deployment to Play Store &amp; App Store.</p>
+                <div class="project-tech">
+                    <span class="tech-pill">Flutter</span>
+                    <span class="tech-pill">Dart</span>
+                    <span class="tech-pill">Firebase</span>
+                    <span class="tech-pill">Audio Player</span>
+                    <span class="tech-pill">Play Store</span>
+                    <span class="tech-pill">App Store</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fwyni -->
+        <div class="project-card fade-in fade-delay-1">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #1A1A1A 0%, #2D1B33 100%);">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <rect x="16" y="10" width="32" height="44" rx="6" stroke="rgba(255,100,100,0.5)" stroke-width="1.5" fill="rgba(255,100,100,0.05)"/>
+                    <rect x="22" y="18" width="20" height="3" rx="1.5" fill="rgba(255,150,150,0.4)"/>
+                    <rect x="22" y="25" width="16" height="2" rx="1" fill="rgba(255,150,150,0.25)"/>
+                    <rect x="22" y="31" width="18" height="2" rx="1" fill="rgba(255,150,150,0.25)"/>
+                    <circle cx="32" cy="42" r="5" fill="rgba(255,100,100,0.3)" stroke="rgba(255,150,150,0.5)" stroke-width="1.5"/>
+                    <path d="M29 42 L31.5 44.5 L35 40" stroke="rgba(255,200,200,0.8)" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span class="tag orange">Safety App</span>
+                    <span class="tag blue">Encrypted</span>
+                </div>
+                <h3>Fwyni — Personal Safety Logger</h3>
+                <p class="project-desc">Privacy-first safety app with continuous background location tracking, encrypted local storage, and photo/journal evidence logging. AES encryption meets strict App Store privacy requirements.</p>
+                <div class="project-tech">
+                    <span class="tech-pill">Flutter</span>
+                    <span class="tech-pill">AES Encryption</span>
+                    <span class="tech-pill">CoreLocation</span>
+                    <span class="tech-pill">Firebase</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Freudefragen -->
+        <div class="project-card fade-in fade-delay-2">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #0A2342 0%, #1B4F72 100%);">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <rect x="8" y="14" width="48" height="36" rx="4" stroke="rgba(84,197,248,0.4)" stroke-width="1.5" fill="rgba(84,197,248,0.05)"/>
+                    <rect x="14" y="21" width="36" height="3" rx="1.5" fill="rgba(84,197,248,0.5)"/>
+                    <rect x="14" y="29" width="28" height="2" rx="1" fill="rgba(255,255,255,0.2)"/>
+                    <rect x="14" y="35" width="22" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
+                    <rect x="44" y="42" width="12" height="6" rx="2" fill="rgba(84,197,248,0.3)" stroke="rgba(84,197,248,0.5)" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="project-body">
+                <div class="project-tags">
+                    <span class="tag blue">Web + Tablet</span>
+                    <span class="tag">Psychology Platform</span>
+                </div>
+                <h3>Freudefragen — Positive Psychology Platform</h3>
+                <p class="project-desc">Reflective self-awareness app for tablet and web with multi-language localisation, GetX state management, dynamic animations, and Docker containerised deployment.</p>
+                <div class="project-tech">
+                    <span class="tech-pill">Flutter Web</span>
+                    <span class="tech-pill">GetX</span>
+                    <span class="tech-pill">Docker</span>
+                    <span class="tech-pill">Localisation</span>
+                    <span class="tech-pill">MVC</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- OSS -->
+<section style="background: var(--paper-warm); padding: 80px 8vw;">
+    <div class="section-label">Open Source</div>
+    <h2 style="margin-bottom: 40px;">Plugin Author</h2>
+
+    <div class="oss-card fade-in">
+        <div class="oss-icon">🖼️</div>
+        <div class="oss-content">
+            <div class="oss-badge">pub.dev · v0.0.5</div>
+            <div class="oss-title">background_remover_ft</div>
+            <p class="oss-desc">
+                Led the development and release of a Flutter plugin that automates image background removal directly on-device. Built for developers who need high-impact, reusable image processing without relying on cloud APIs — reducing integration time and cutting external service costs for cross-platform projects.
+            </p>
+            <div class="oss-meta">
+                <div class="oss-pill">🎯 Flutter Plugin</div>
+                <div class="oss-pill">📦 Dart Package</div>
+                <div class="oss-pill">⚡ On-device Processing</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="section-label">Professional Journey</div>
+    <h2>Experience</h2>
+    <p class="section-intro">From junior to senior engineer — a continuous trajectory of increasing ownership and impact.</p>
+
+    <div class="timeline">
+
+        <div class="timeline-item fade-in">
+            <div class="timeline-dot current">⚡</div>
+            <div class="timeline-body">
+                <div class="timeline-period">May 2025 – Present</div>
+                <div class="timeline-role">Senior Flutter Developer <span class="badge-current">Current</span></div>
+                <div class="timeline-company">Visko Group</div>
+                <ul class="timeline-points">
+                    <li>Working on high-traffic production application with 5M+ downloads across iOS and Android.</li>
+                    <li>Implemented WebRTC real-time communication, Deep Linking, and CI/CD pipelines for automated delivery.</li>
+                    <li>Integrated Meta Pixel and Google Analytics for product and growth analytics.</li>
+                    <li>Collaborating cross-functionally with product, backend, and QA teams to ship production-ready features at speed.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline-item fade-in fade-delay-1">
+            <div class="timeline-dot">🛠</div>
+            <div class="timeline-body">
+                <div class="timeline-period">Dec 2022 – Nov 2024 · 2 Years</div>
+                <div class="timeline-role">Flutter Developer</div>
+                <div class="timeline-company">Dhakad Technosoft Private Limited</div>
+                <ul class="timeline-points">
+                    <li>Built cross-platform mobile applications for iOS and Android using Flutter and Dart with MVVM architecture.</li>
+                    <li>Architected reusable UI components from Figma designs, reducing bounce rate by 15%.</li>
+                    <li>Resolved performance bottlenecks and memory leaks, achieving a 30% reduction in app crashes.</li>
+                    <li>Drove 25% increase in user satisfaction through responsive design and API optimisation.</li>
+                    <li>Conducted code reviews and mentored junior developers, improving team code quality by 15%.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline-item fade-in fade-delay-2">
+            <div class="timeline-dot">🌱</div>
+            <div class="timeline-body">
+                <div class="timeline-period">Oct 2021 – Sep 2022 · 1 Year</div>
+                <div class="timeline-role">Junior Flutter Developer</div>
+                <div class="timeline-company">Worthply Technologies Pvt. Ltd.</div>
+                <ul class="timeline-points">
+                    <li>Built Flutter mobile apps under senior mentorship, implementing UI/UX designs and REST API integrations.</li>
+                    <li>Contributed to debugging, performance optimisation, and code review processes.</li>
+                    <li>Gained hands-on production experience with full app development lifecycle and team collaboration workflows.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PUBLISHED APPS -->
+<section id="apps" style="background: var(--paper-warm);">
+    <div class="section-label">Play Store Deployments</div>
+    <h2>Published Apps</h2>
+    <p class="section-intro">Production-ready apps live on Google Play Store — built, deployed, and maintained independently.</p>
+
+    <div class="apps-grid">
+
+        <div class="app-card fade-in">
+            <div class="app-icon" style="background: rgba(76,175,80,0.1);">🧘</div>
+            <div class="app-name">Yoga for Everything</div>
+            <p class="app-desc">Step-by-step yoga tutorials with visual guidance for strength, flexibility, and mindfulness — any time, anywhere.</p>
+            <span class="app-link">View on Play Store</span>
+        </div>
+
+        <div class="app-card fade-in fade-delay-1">
+            <div class="app-icon" style="background: rgba(33,150,243,0.1);">📄</div>
+            <div class="app-name">Scanner App</div>
+            <p class="app-desc">Transform your smartphone into a pocket scanner. Quick scanning, efficient organisation, seamless document management.</p>
+            <span class="app-link">View on Play Store</span>
+        </div>
+
+        <div class="app-card fade-in fade-delay-2">
+            <div class="app-icon" style="background: rgba(255,193,7,0.1);">💍</div>
+            <div class="app-name">Ring Sizer App</div>
+            <p class="app-desc">Accurate ring sizing for US, UK, Europe, Australia, and more. Camera-based measurement with reference coin calibration.</p>
+            <span class="app-link">View on Play Store</span>
+        </div>
+
+        <div class="app-card fade-in fade-delay-3">
+            <div class="app-icon" style="background: rgba(156,39,176,0.1);">🦁</div>
+            <div class="app-name">Zooniverse App</div>
+            <p class="app-desc">Interactive educational experience for children with animal content, nature discovery, and engaging learning games.</p>
+            <span class="app-link">View on Play Store</span>
+        </div>
+
+        <div class="app-card fade-in fade-delay-1">
+            <div class="app-icon" style="background: rgba(0,150,136,0.1);">🌐</div>
+            <div class="app-name">Excell Broadband</div>
+            <p class="app-desc">Customer-facing broadband management app with service info, connectivity controls, and communication features.</p>
+            <span class="app-link">View on Play Store</span>
+        </div>
+
+        <div class="app-card fade-in fade-delay-2">
+            <div class="app-icon" style="background: rgba(233,30,99,0.1);">🎧</div>
+            <div class="app-name">Inner Guidance</div>
+            <p class="app-desc">Custom audio meditation app guiding users through 7 Pure Awareness Techniques. Live on Play Store &amp; App Store.</p>
+            <span class="app-link">View on Play Store</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="section-label">Technical Expertise</div>
+    <h2>Skills &amp; Stack</h2>
+
+    <div class="skills-wrapper">
+        <div>
+            <div class="skill-category fade-in">
+                <div class="skill-cat-label">Core Framework</div>
+                <div class="skill-pills">
+                    <span class="skill-pill highlight">Flutter</span>
+                    <span class="skill-pill highlight">Dart</span>
+                    <span class="skill-pill">iOS</span>
+                    <span class="skill-pill">Android</span>
+                    <span class="skill-pill">Flutter Web</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in fade-delay-1">
+                <div class="skill-cat-label">State Management &amp; Architecture</div>
+                <div class="skill-pills">
+                    <span class="skill-pill highlight">GetX</span>
+                    <span class="skill-pill">Provider</span>
+                    <span class="skill-pill">BLoC</span>
+                    <span class="skill-pill">MVVM</span>
+                    <span class="skill-pill">MVC</span>
+                    <span class="skill-pill">Clean Architecture</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in fade-delay-2">
+                <div class="skill-cat-label">Backend &amp; Real-time</div>
+                <div class="skill-pills">
+                    <span class="skill-pill highlight">Firebase</span>
+                    <span class="skill-pill highlight">REST APIs</span>
+                    <span class="skill-pill">WebRTC</span>
+                    <span class="skill-pill">WebSockets</span>
+                    <span class="skill-pill">FCM</span>
+                    <span class="skill-pill">Firestore</span>
+                    <span class="skill-pill">Realtime DB</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="skill-category fade-in">
+                <div class="skill-cat-label">Dev &amp; Deployment</div>
+                <div class="skill-pills">
+                    <span class="skill-pill highlight">Git / GitHub</span>
+                    <span class="skill-pill">CI/CD</span>
+                    <span class="skill-pill">Docker</span>
+                    <span class="skill-pill">Postman</span>
+                    <span class="skill-pill">Android Studio</span>
+                    <span class="skill-pill">Xcode</span>
+                    <span class="skill-pill">VS Code</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in fade-delay-1">
+                <div class="skill-cat-label">Integrations</div>
+                <div class="skill-pills">
+                    <span class="skill-pill">Google Maps API</span>
+                    <span class="skill-pill">Deep Linking</span>
+                    <span class="skill-pill">Meta Pixel</span>
+                    <span class="skill-pill">Google Analytics</span>
+                    <span class="skill-pill">In-App Purchases</span>
+                    <span class="skill-pill">Push Notifications</span>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in fade-delay-2">
+                <div class="skill-cat-label">Languages</div>
+                <div class="skill-pills">
+                    <span class="skill-pill highlight">Dart</span>
+                    <span class="skill-pill">Kotlin</span>
+                    <span class="skill-pill">Swift</span>
+                    <span class="skill-pill">JavaScript</span>
+                    <span class="skill-pill">Java</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section" style="padding: 120px 8vw 80px;">
+    <div class="contact-inner">
+        <div class="section-label">Get in Touch</div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Looking for a Flutter engineer who ships production apps, writes clean code, and drives real business impact? Let's talk.</h3>
+                <div class="contact-links">
+                    <a href="mailto:saklenkhan501@gmail.com" class="contact-link">
+                        <div class="contact-icon">✉</div>
+                        saklenkhan501@gmail.com
+                    </a>
+                    <a href="tel:+919111296785" class="contact-link">
+                        <div class="contact-icon">📞</div>
+                        +91 9111296785
+                    </a>
+                    <a href="https://www.linkedin.com/in/saklen-khan-306420149/" target="_blank" class="contact-link">
+                        <div class="contact-icon">in</div>
+                        linkedin.com/in/saklen-khan
+                    </a>
+                    <a href="#" class="contact-link">
+                        <div class="contact-icon">📍</div>
+                        Indore, Madhya Pradesh, India
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-cta">
+                <div class="cta-big">
+                    Let's build<br>something<br><span class="sky">great.</span>
+                </div>
+                <a href="mailto:saklenkhan501@gmail.com" class="btn-cta">
+                    Start a Conversation ↗
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <span>© 2025 Saklen Khan — Flutter Developer</span>
+    <span>Indore, India · Available for Opportunities</span>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+</script>
+
+</body>
+</html>
